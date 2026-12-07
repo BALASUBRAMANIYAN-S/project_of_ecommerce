@@ -1,0 +1,16 @@
+{
+  "name": "shopnest",
+  "private": true,
+  "description": "ShopNest e-commerce store: React frontend (FE) and Express + MongoDB API (BE)",
+  "scripts": {
+    "install:all": "npm install --prefix BE && npm install --prefix FE",
+    "build": "npm ci --prefix BE --omit=dev && npm ci --prefix FE --include=dev && npm run build --prefix FE",
+    "start": "npm start --prefix BE",
+    "seed": "npm run seed --prefix BE",
+    "dev:api": "npm run dev --prefix BE",
+    "dev:web": "npm run dev --prefix FE"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
