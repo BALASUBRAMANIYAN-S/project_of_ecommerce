@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const { z } = require('zod');
 const Product = require('../models/Product');
 const Order = require('../models/Order');
@@ -65,6 +66,20 @@ router.get('/stats', async (req, res) => {
 
 /* ---------- products ---------- */
 
+const objectIdString = z.string().refine((v) => mongoose.isValidObjectId(v), 'Invalid option');
+
+// One size / colour option. An existing option keeps its _id, so carts and
+// orders that point at it stay correct after the product is edited.
+const variantInput = z
+  .object({
+    _id: objectIdString.optional(),
+    size: z.string().trim().max(30).optional().default(''),
+    color: z.string().trim().max(30).optional().default(''),
+    price: z.coerce.number().min(0).max(10000000).optional().default(0),
+    stock: z.coerce.number().int('Stock must be a whole number').min(0).max(100000),
+  })
+  .refine((v) => v.size || v.color, 'Each option needs a size or a colour');
+
 const productSchema = z.object({
   name: z.string().trim().min(2, 'Enter the product name').max(120),
   description: z.string().trim().min(10, 'Description should be at least 10 characters').max(4000),
@@ -80,6 +95,19 @@ const productSchema = z.object({
     .default([]),
   isActive: z.boolean().optional().default(true),
   featured: z.boolean().optional().default(false),
+  variants: z
+    .array(variantInput)
+    .max(50, 'A product can have up to 50 options')
+    .optional()
+    .default([])
+    .superRefine((list, ctx) => {
+      const seen = new Set();
+      list.forEach((v, i) => {
+        const key = `${v.size.toLowerCase()}|${v.color.toLowerCase()}`;
+        if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i], message: 'The same size and colour is listed twice' });
+        seen.add(key);
+      });
+    }),
 });
 
 const checkCategory = async (name) => {

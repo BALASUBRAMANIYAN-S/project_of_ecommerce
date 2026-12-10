@@ -13,6 +13,9 @@ const orderSchema = new mongoose.Schema(
         _id: false,
         product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
         name: { type: String, required: true },
+        variant: { type: mongoose.Schema.Types.ObjectId, default: null },
+        // e.g. "M / Red", kept as text so the order still reads right if the option changes
+        variantLabel: { type: String, default: '' },
         image: { type: String, default: '' },
         price: { type: Number, required: true },
         quantity: { type: Number, required: true, min: 1 },

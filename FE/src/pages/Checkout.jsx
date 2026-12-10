@@ -177,11 +177,12 @@ const Checkout = () => {
         <section className="card p-5">
           <h2 className="mb-4 text-lg font-semibold">3. Review items</h2>
           <ul className="divide-y divide-gray-100">
-            {items.map(({ product: p, quantity, lineTotal }) => (
-              <li key={p._id} className="flex items-center gap-3 py-3 text-sm">
+            {items.map(({ key, product: p, variant, quantity, lineTotal }) => (
+              <li key={key} className="flex items-center gap-3 py-3 text-sm">
                 <img src={productImage(p)} alt="" className="h-14 w-14 rounded border border-gray-100 object-contain p-1" />
                 <span className="grow">
-                  {p.name} <span className="text-gray-500">× {quantity}</span>
+                  {p.name}
+                  {variant && <span className="text-gray-700"> · {variant.label}</span>} <span className="text-gray-500">× {quantity}</span>
                 </span>
                 <span className="font-semibold">{formatINR(lineTotal)}</span>
               </li>

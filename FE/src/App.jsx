@@ -12,6 +12,7 @@ import { Login, Register } from './pages/Auth';
 // pages most visitors never open are loaded only when needed
 const Checkout = lazy(() => import('./pages/Checkout'));
 const Account = lazy(() => import('./pages/Account'));
+const Wishlist = lazy(() => import('./pages/Wishlist'));
 const MyOrders = lazy(() => import('./pages/Orders').then((m) => ({ default: m.MyOrders })));
 const OrderDetail = lazy(() => import('./pages/Orders').then((m) => ({ default: m.OrderDetail })));
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
@@ -44,6 +45,7 @@ const App = () => (
           <Route path="products" element={<Products />} />
           <Route path="product/:slug" element={<ProductDetail />} />
           <Route path="cart" element={<Cart />} />
+          <Route path="wishlist" element={<Wishlist />} />
           <Route path="login" element={<GuestOnly><Login /></GuestOnly>} />
           <Route path="register" element={<GuestOnly><Register /></GuestOnly>} />
           <Route path="checkout" element={<RequireAuth><Checkout /></RequireAuth>} />

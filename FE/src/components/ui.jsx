@@ -25,11 +25,12 @@ export const PageLoader = () => (
   </div>
 );
 
-export const Price = ({ price, mrp, size = 'md' }) => {
+export const Price = ({ price, mrp, size = 'md', prefix }) => {
   const off = discountPercent(price, mrp);
   const big = size === 'lg';
   return (
     <div className="flex flex-wrap items-baseline gap-x-2">
+      {prefix && <span className="text-xs text-gray-500">{prefix}</span>}
       <span className={`font-semibold text-ink ${big ? 'text-3xl' : 'text-lg'}`}>{formatINR(price)}</span>
       {off > 0 && (
         <>

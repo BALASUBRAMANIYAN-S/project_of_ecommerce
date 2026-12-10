@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
 import { useStore } from '../context/StoreContext';
 import { useToast } from '../context/ToastContext';
 
@@ -154,6 +155,22 @@ const CartLink = () => {
   );
 };
 
+const WishlistLink = () => {
+  const { count } = useWishlist();
+  return (
+    <Link to="/wishlist" className="relative flex items-center rounded-md px-3 py-2 text-white hover:bg-white/10" aria-label={`Wishlist, ${count} items`} title="Wishlist">
+      <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" />
+      </svg>
+      {count > 0 && (
+        <span className="absolute -top-0.5 left-6 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent-500 px-1 text-[11px] font-bold text-ink">
+          {count > 99 ? '99+' : count}
+        </span>
+      )}
+    </Link>
+  );
+};
+
 const Header = () => {
   const { categoryNames: categories, announcement } = useStore();
   const { pathname } = useLocation();
@@ -169,6 +186,7 @@ const Header = () => {
         <SearchBar className="order-last w-full md:order-none md:max-w-2xl md:grow" />
         <div className="ml-auto flex items-center gap-1">
           <AccountMenu />
+          <WishlistLink />
           <CartLink />
         </div>
       </div>
@@ -232,6 +250,7 @@ const Footer = () => {
           <ul className="space-y-1.5 text-sm">
             <li><Link to="/orders" className="hover:text-white">My orders</Link></li>
             <li><Link to="/account" className="hover:text-white">Account & addresses</Link></li>
+            <li><Link to="/wishlist" className="hover:text-white">Wishlist</Link></li>
             <li><Link to="/cart" className="hover:text-white">Cart</Link></li>
           </ul>
         </div>

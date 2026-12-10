@@ -8,6 +8,8 @@ A full online store: customers browse products, add them to a cart, check out wi
 - Home page with offer banners, categories, featured products and new arrivals
 - Product search, category and price filters, sorting and pagination (all kept in the URL, so links can be shared)
 - Product page with price, MRP and discount, live stock, quantity picker, related products
+- Sizes and colours: customers pick an option, each with its own stock and (optionally) its own price
+- Wishlist: a heart on every product saves it for later; works without signing in and moves into the account on sign-in
 - Cart that works without signing in; it moves into the account on sign-in
 - Checkout with saved addresses, address validation (mobile number, PIN code, state), Cash on Delivery or Razorpay (UPI, cards, netbanking, wallets)
 - Free delivery above an amount the admin sets, delivery fee below it
@@ -17,6 +19,7 @@ A full online store: customers browse products, add them to a cart, check out wi
 **Admin** (`/admin`)
 - Dashboard: revenue, orders to ship, 7-day sales chart, orders by status, recent orders, low-stock alerts
 - Products: add, edit, hide or delete, with price, MRP, stock, images, featured flag
+- Sizes and colours per product: type the sizes and colours once to create every combination, then set stock and price for each
 - Orders: filter, search, confirm → ship → deliver, cancel (stock is returned), mark refunds done
 - Customers: list with order count and total spent
 - Categories: add, rename, reorder, hide or delete, each with its own picture (renaming moves its products along)

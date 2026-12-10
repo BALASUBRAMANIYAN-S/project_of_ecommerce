@@ -20,6 +20,8 @@ const userSchema = new mongoose.Schema(
     phone: { type: String, trim: true, default: '' },
     role: { type: String, enum: ['customer', 'admin'], default: 'customer' },
     addresses: [addressSchema],
+    // saved products, newest last
+    wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Product' }],
   },
   { timestamps: true }
 );

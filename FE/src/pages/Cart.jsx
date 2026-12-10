@@ -46,8 +46,8 @@ const Cart = () => {
   const navigate = useNavigate();
   const [busyId, setBusyId] = useState(null);
 
-  const run = async (productId, fn) => {
-    setBusyId(productId);
+  const run = async (key, fn) => {
+    setBusyId(key);
     try {
       await fn();
     } catch (err) {
@@ -77,12 +77,12 @@ const Cart = () => {
         <h1 className="border-b border-gray-100 px-5 py-4 text-lg font-semibold">My cart ({summary.itemCount})</h1>
         {hasProblems && (
           <p className="mx-5 mt-4 rounded bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
-            Some items have less stock than you asked for. Reduce the quantity or remove them to continue.
+            Some items need your attention (stock or size / colour). Fix or remove them to continue.
           </p>
         )}
         <ul className="divide-y divide-gray-100">
-          {items.map(({ product: p, quantity, lineTotal, problem }) => (
-            <li key={p._id} className={`flex gap-4 px-5 py-4 ${busyId === p._id ? 'opacity-60' : ''}`}>
+          {items.map(({ key, product: p, variant, quantity, lineTotal, problem }) => (
+            <li key={key} className={`flex gap-4 px-5 py-4 ${busyId === key ? 'opacity-60' : ''}`}>
               <Link to={`/product/${p.slug}`} className="shrink-0">
                 <img src={productImage(p)} alt="" className="h-24 w-24 rounded border border-gray-100 object-contain p-1" />
               </Link>
@@ -90,16 +90,17 @@ const Cart = () => {
                 <Link to={`/product/${p.slug}`} className="line-clamp-2 font-medium hover:text-brand-700">
                   {p.name}
                 </Link>
+                {variant && <p className="mt-0.5 text-sm text-gray-700">{variant.label}</p>}
                 <p className="mt-1 text-sm text-gray-500">{formatINR(p.price)} each</p>
                 {problem && <p className="mt-1 text-sm font-semibold text-red-600">{problem}</p>}
                 <div className="mt-3 flex flex-wrap items-center gap-4">
                   <QtyStepper
                     value={quantity}
                     max={Math.max(1, Math.min(p.stock, 10))}
-                    disabled={busyId === p._id}
-                    onChange={(q) => run(p._id, () => update(p._id, q))}
+                    disabled={busyId === key}
+                    onChange={(q) => run(key, () => update(key, q))}
                   />
-                  <button type="button" className="text-sm font-semibold text-gray-500 hover:text-red-600" onClick={() => run(p._id, () => remove(p._id))}>
+                  <button type="button" className="text-sm font-semibold text-gray-500 hover:text-red-600" onClick={() => run(key, () => remove(key))}>
                     Remove
                   </button>
                 </div>

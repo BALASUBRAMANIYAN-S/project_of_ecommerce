@@ -44,3 +44,24 @@ export const imageUrl = (src) => {
 };
 
 export const productImage = (product) => imageUrl(product?.image || product?.images?.[0]) || '/favicon.svg';
+
+/* ---------- size / colour options ---------- */
+
+// "M / Red", "M" or "Red"
+export const variantLabel = (v) => (v ? [v.size, v.color].filter(Boolean).join(' / ') : '');
+
+// an option's price, or the product's when the option has none of its own
+export const variantPrice = (product, v) => (v && v.price > 0 ? v.price : product.price);
+
+// a cart line is one product, or one option of it
+export const lineKey = (productId, variantId) => (variantId ? `${productId}.${variantId}` : String(productId));
+
+export const hasOptions = (product) => Boolean(product?.variants?.length);
+
+// Lowest price to show on a product card, and whether options cost different amounts.
+export const cardPrice = (product) => {
+  if (!hasOptions(product)) return { price: product.price, from: false };
+  const prices = product.variants.map((v) => variantPrice(product, v));
+  const min = Math.min(...prices);
+  return { price: min, from: Math.max(...prices) > min };
+};

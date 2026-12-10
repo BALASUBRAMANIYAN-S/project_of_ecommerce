@@ -6,6 +6,7 @@ import { ToastProvider } from './context/ToastContext';
 import { StoreProvider } from './context/StoreContext';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+import { WishlistProvider } from './context/WishlistContext';
 
 window.addEventListener(
   'error',
@@ -25,7 +26,9 @@ createRoot(document.getElementById('root')).render(
       <StoreProvider>
         <AuthProvider>
           <CartProvider>
-            <App />
+            <WishlistProvider>
+              <App />
+            </WishlistProvider>
           </CartProvider>
         </AuthProvider>
       </StoreProvider>

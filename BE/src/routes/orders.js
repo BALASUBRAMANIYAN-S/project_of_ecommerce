@@ -67,6 +67,8 @@ router.post('/', validate(createSchema), async (req, res) => {
   const items = view.items.map((i) => ({
     product: i.product._id,
     name: i.product.name,
+    variant: i.variant?._id || null,
+    variantLabel: i.variant?.label || '',
     image: i.product.image,
     price: i.product.price,
     quantity: i.quantity,

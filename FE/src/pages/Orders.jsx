@@ -50,12 +50,12 @@ export const MyOrders = () => {
               </div>
               <div className="mt-3 flex items-center gap-3">
                 <div className="flex -space-x-3">
-                  {o.items.slice(0, 4).map((i) => (
-                    <img key={i.product} src={productImage(i)} alt="" className="h-12 w-12 rounded border-2 border-white bg-white object-contain p-0.5 shadow-sm" />
+                  {o.items.slice(0, 4).map((i, n) => (
+                    <img key={n} src={productImage(i)} alt="" className="h-12 w-12 rounded border-2 border-white bg-white object-contain p-0.5 shadow-sm" />
                   ))}
                 </div>
                 <p className="line-clamp-1 text-sm text-gray-600">
-                  {o.items.map((i) => i.name).join(', ')}
+                  {o.items.map((i) => (i.variantLabel ? `${i.name} (${i.variantLabel})` : i.name)).join(', ')}
                 </p>
               </div>
             </Link>
@@ -168,11 +168,12 @@ export const OrderDetail = () => {
       <section className="card">
         <h2 className="border-b border-gray-100 px-5 py-3 font-semibold">Items</h2>
         <ul className="divide-y divide-gray-100">
-          {o.items.map((i) => (
-            <li key={i.product} className="flex items-center gap-4 px-5 py-3">
+          {o.items.map((i, n) => (
+            <li key={n} className="flex items-center gap-4 px-5 py-3">
               <img src={productImage(i)} alt="" className="h-16 w-16 rounded border border-gray-100 object-contain p-1" />
               <div className="grow text-sm">
                 <p className="font-medium">{i.name}</p>
+                {i.variantLabel && <p className="text-gray-700">{i.variantLabel}</p>}
                 <p className="text-gray-500">
                   {formatINR(i.price)} × {i.quantity}
                 </p>
