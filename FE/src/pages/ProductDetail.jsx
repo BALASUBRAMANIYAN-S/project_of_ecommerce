@@ -139,8 +139,8 @@ const ProductDetail = () => {
 
       <div className="card grid gap-8 p-4 sm:p-6 md:grid-cols-2">
         <div>
-          <div className="flex aspect-square items-center justify-center rounded-md border border-gray-100 bg-white">
-            <img src={images[imageIndex]} alt={p.name} className="max-h-full w-full object-contain p-6" />
+          <div className="aspect-square overflow-hidden rounded-md border border-gray-100 bg-gray-100">
+            <img src={images[imageIndex]} alt={p.name} className="h-full w-full object-cover" />
           </div>
           {images.length > 1 && (
             <div className="mt-3 flex gap-2">
@@ -149,10 +149,10 @@ const ProductDetail = () => {
                   key={src}
                   type="button"
                   onClick={() => setImageIndex(i)}
-                  className={`h-16 w-16 rounded border p-1 ${i === imageIndex ? 'border-brand-600' : 'border-gray-200'}`}
+                  className={`h-16 w-16 overflow-hidden rounded border ${i === imageIndex ? 'border-brand-600' : 'border-gray-200'}`}
                   aria-label={`Show image ${i + 1}`}
                 >
-                  <img src={src} alt="" className="h-full w-full object-contain" />
+                  <img src={src} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>

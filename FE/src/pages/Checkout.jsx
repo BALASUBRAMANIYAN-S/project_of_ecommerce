@@ -179,7 +179,7 @@ const Checkout = () => {
           <ul className="divide-y divide-gray-100">
             {items.map(({ key, product: p, variant, quantity, lineTotal }) => (
               <li key={key} className="flex items-center gap-3 py-3 text-sm">
-                <img src={productImage(p)} alt="" className="h-14 w-14 rounded border border-gray-100 object-contain p-1" />
+                <img src={productImage(p)} alt="" className="h-14 w-14 rounded border border-gray-100 bg-gray-100 object-cover" />
                 <span className="grow">
                   {p.name}
                   {variant && <span className="text-gray-700"> · {variant.label}</span>} <span className="text-gray-500">× {quantity}</span>

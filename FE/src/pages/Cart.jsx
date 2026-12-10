@@ -84,7 +84,7 @@ const Cart = () => {
           {items.map(({ key, product: p, variant, quantity, lineTotal, problem }) => (
             <li key={key} className={`flex gap-4 px-5 py-4 ${busyId === key ? 'opacity-60' : ''}`}>
               <Link to={`/product/${p.slug}`} className="shrink-0">
-                <img src={productImage(p)} alt="" className="h-24 w-24 rounded border border-gray-100 object-contain p-1" />
+                <img src={productImage(p)} alt="" className="h-24 w-24 rounded border border-gray-100 bg-gray-100 object-cover" />
               </Link>
               <div className="min-w-0 grow">
                 <Link to={`/product/${p.slug}`} className="line-clamp-2 font-medium hover:text-brand-700">

@@ -51,7 +51,7 @@ export const MyOrders = () => {
               <div className="mt-3 flex items-center gap-3">
                 <div className="flex -space-x-3">
                   {o.items.slice(0, 4).map((i, n) => (
-                    <img key={n} src={productImage(i)} alt="" className="h-12 w-12 rounded border-2 border-white bg-white object-contain p-0.5 shadow-sm" />
+                    <img key={n} src={productImage(i)} alt="" className="h-12 w-12 rounded border-2 border-white bg-gray-100 object-cover shadow-sm" />
                   ))}
                 </div>
                 <p className="line-clamp-1 text-sm text-gray-600">
@@ -170,7 +170,7 @@ export const OrderDetail = () => {
         <ul className="divide-y divide-gray-100">
           {o.items.map((i, n) => (
             <li key={n} className="flex items-center gap-4 px-5 py-3">
-              <img src={productImage(i)} alt="" className="h-16 w-16 rounded border border-gray-100 object-contain p-1" />
+              <img src={productImage(i)} alt="" className="h-16 w-16 rounded border border-gray-100 bg-gray-100 object-cover" />
               <div className="grow text-sm">
                 <p className="font-medium">{i.name}</p>
                 {i.variantLabel && <p className="text-gray-700">{i.variantLabel}</p>}

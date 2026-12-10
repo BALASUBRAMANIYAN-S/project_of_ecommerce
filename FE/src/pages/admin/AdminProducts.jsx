@@ -105,7 +105,7 @@ const AdminProducts = () => {
                   <tr key={p._id} className="hover:bg-gray-50">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <img src={productImage(p)} alt="" className="h-10 w-10 rounded border border-gray-100 object-contain" />
+                        <img src={productImage(p)} alt="" className="h-10 w-10 rounded border border-gray-100 object-cover" />
                         <div>
                           <p className="font-medium">{p.name}</p>
                           <p className="text-xs text-gray-500">{p.brand}{p.featured ? ' · Featured' : ''}</p>

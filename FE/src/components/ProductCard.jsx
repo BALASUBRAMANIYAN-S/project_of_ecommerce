@@ -32,12 +32,12 @@ const ProductCard = ({ product }) => {
 
   return (
     <article className="card group relative flex flex-col overflow-hidden transition-shadow hover:shadow-md">
-      <Link to={`/product/${product.slug}`} className="relative block bg-white">
+      <Link to={`/product/${product.slug}`} className="relative block overflow-hidden bg-gray-100">
         <img
           src={productImage(product)}
           alt={product.name}
           loading="lazy"
-          className={`aspect-square w-full object-contain p-4 transition-transform duration-200 group-hover:scale-[1.03] ${out ? 'opacity-50' : ''}`}
+          className={`aspect-square w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${out ? 'opacity-50' : ''}`}
         />
         {off > 0 && !out && (
           <span className="absolute left-2 top-2 rounded bg-accent-500 px-1.5 py-0.5 text-xs font-bold text-ink">{off}% OFF</span>

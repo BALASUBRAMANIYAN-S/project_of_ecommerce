@@ -4,7 +4,7 @@ import { useStore } from '../../context/StoreContext';
 import { useToast } from '../../context/ToastContext';
 import ImageUpload from '../../components/ImageUpload';
 import { Badge, ErrorBox, PageLoader, Spinner, usePageTitle } from '../../components/ui';
-import { imageUrl } from '../../lib/format';
+import { bannerShade, imageUrl } from '../../lib/format';
 import { ArrowButtons, move } from './reorder';
 
 const EMPTY = { tag: '', title: '', text: '', buttonLabel: 'Shop now', link: '/products', image: '', bgColor: '#0b5a40', isActive: true };
@@ -13,18 +13,17 @@ const COLOURS = ['#0b5a40', '#1e3a8a', '#7c2d12', '#581c87', '#9f1239', '#111827
 // same look as the home page carousel, so the admin sees the result while typing
 const BannerPreview = ({ b, small = false }) => (
   <div
-    className={`flex items-center justify-between gap-4 rounded-lg text-white ${small ? 'px-4 py-3' : 'min-h-[11rem] px-6 py-6 sm:px-8'}`}
+    className={`relative overflow-hidden text-white ${small ? 'rounded-md px-4 py-3' : 'flex min-h-[13rem] items-center rounded-xl px-6 py-6 sm:px-8'}`}
     style={{ backgroundColor: b.bgColor }}
   >
-    <div className="min-w-0">
-      {b.tag && <span className="inline-block rounded bg-accent-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink">{b.tag}</span>}
-      <p className={`font-bold leading-tight ${small ? 'mt-1 truncate text-sm' : 'mt-2 text-2xl'}`}>{b.title || 'Banner title'}</p>
-      {!small && b.text && <p className="mt-1 text-sm text-white/80">{b.text}</p>}
-      {!small && b.buttonLabel && <span className="mt-4 inline-block rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-ink">{b.buttonLabel} →</span>}
+    {b.image && <img src={imageUrl(b.image)} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+    <div className="absolute inset-0" style={{ background: bannerShade(b.bgColor, 'side') }} />
+    <div className="relative min-w-0 max-w-md">
+      {b.tag && <span className="inline-block rounded-full bg-accent-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink">{b.tag}</span>}
+      <p className={`font-extrabold leading-tight ${small ? 'mt-1 truncate text-sm' : 'mt-2 text-3xl tracking-tight'}`}>{b.title || 'Banner title'}</p>
+      {!small && b.text && <p className="mt-1 text-sm text-white/85">{b.text}</p>}
+      {!small && b.buttonLabel && <span className="mt-4 inline-block rounded-full bg-white px-4 py-2 text-xs font-semibold text-ink">{b.buttonLabel} →</span>}
     </div>
-    {b.image && (
-      <img src={imageUrl(b.image)} alt="" className={`shrink-0 rounded-full bg-white object-contain ${small ? 'h-10 w-10 p-1' : 'h-28 w-28 p-4'}`} />
-    )}
   </div>
 );
 
@@ -205,7 +204,7 @@ const AdminBanners = () => {
             {err('bgColor')}
           </div>
           <div className="md:col-span-2">
-            <ImageUpload label="Picture (optional)" value={form.image} onChange={(image) => setForm((f) => ({ ...f, image }))} error={errors.image} hint="Shown in a circle on the right. Product photos on a white background look best." />
+            <ImageUpload label="Picture (optional)" value={form.image} onChange={(image) => setForm((f) => ({ ...f, image }))} error={errors.image} hint="Fills the whole banner behind the text; the banner colour covers the left side. Use a wide photo (about 1600 × 600) with the subject on the right." />
           </div>
         </div>
         <label className="flex items-center gap-2 text-sm">

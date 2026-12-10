@@ -164,7 +164,7 @@ const Dashboard = () => {
               {s.lowStock.map((p) => (
                 <li key={p._id}>
                   <Link to={`/admin/products/${p._id}`} className="flex items-center gap-3 px-5 py-2.5 text-sm hover:bg-gray-50">
-                    <img src={productImage(p)} alt="" className="h-9 w-9 object-contain" />
+                    <img src={productImage(p)} alt="" className="h-9 w-9 rounded object-cover" />
                     <span className="line-clamp-1 grow">{p.name}</span>
                     <span className={`font-semibold ${p.stock === 0 ? 'text-red-600' : 'text-amber-700'}`}>{p.stock === 0 ? 'Out' : p.stock}</span>
                   </Link>

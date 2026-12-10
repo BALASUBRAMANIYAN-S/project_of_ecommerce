@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api, { errorMessage } from '../lib/api';
 import { useStore } from '../context/StoreContext';
-import { imageUrl } from '../lib/format';
+import { bannerShade, imageUrl } from '../lib/format';
 import ProductCard from '../components/ProductCard';
 import { ErrorBox, ProductCardSkeleton, usePageTitle } from '../components/ui';
 // A banner links to a store page (/products?...) or to another website (https://...).
@@ -13,70 +13,104 @@ const BannerLink = ({ banner, className, style, ...rest }) =>
     <a href={banner.link} target="_blank" rel="noopener noreferrer" className={className} style={style} {...rest} />
   );
 
+// Full-width hero: the banner photo fills the slide, the banner colour washes over the
+// left side for the text. Slides move on when the progress bar under the dots fills up
+// (paused while the pointer is over it, and not at all for people who prefer less motion).
 const Carousel = ({ slides }) => {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = slides.length;
   const current = index < count ? index : 0;
 
-  useEffect(() => {
-    if (count < 2 || paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const t = setInterval(() => setIndex((i) => (i + 1) % count), 5000);
-    return () => clearInterval(t);
-  }, [paused, count]);
-
   const go = (d) => setIndex((i) => (i + d + count) % count);
+  const next = () => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) go(1);
+  };
 
   return (
     <section
-      className="relative overflow-hidden rounded-lg bg-white"
+      className={`relative overflow-hidden rounded-2xl bg-ink shadow-sm ${paused ? 'hero-paused' : ''}`}
       aria-roledescription="carousel"
       aria-label="Offers"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
     >
-      <div className="flex transition-transform duration-500" style={{ transform: `translateX(-${current * 100}%)` }}>
-        {slides.map((s, i) => (
-          <BannerLink
-            key={s._id}
-            banner={s}
-            className="flex min-h-[12rem] w-full shrink-0 items-center justify-between gap-6 px-6 py-8 text-white sm:min-h-[16rem] sm:px-14 sm:py-12"
-            style={{ backgroundColor: s.bgColor }}
-            aria-hidden={i !== current}
-            tabIndex={i === current ? 0 : -1}
-          >
-            <div className="max-w-lg">
-              {s.tag && <span className="inline-block rounded bg-accent-500 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-ink">{s.tag}</span>}
-              <p className="mt-3 text-2xl font-bold leading-tight sm:text-4xl">{s.title}</p>
-              {s.text && <p className="mt-2 text-sm text-white/80 sm:text-base">{s.text}</p>}
-              {s.buttonLabel && <span className="mt-5 inline-block rounded-md bg-white px-4 py-2 text-sm font-semibold text-ink">{s.buttonLabel} →</span>}
-            </div>
-            {s.image && (
-              <img src={imageUrl(s.image)} alt="" className="hidden h-40 w-40 shrink-0 rounded-full bg-white object-contain p-6 sm:block lg:h-52 lg:w-52" />
-            )}
-          </BannerLink>
-        ))}
+      <div className="flex transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)]" style={{ transform: `translateX(-${current * 100}%)` }}>
+        {slides.map((s, i) => {
+          const active = i === current;
+          return (
+            <BannerLink
+              key={s._id}
+              banner={s}
+              className="group relative block h-[22rem] w-full shrink-0 overflow-hidden text-white sm:h-[24rem] lg:h-[28rem]"
+              style={{ backgroundColor: s.bgColor }}
+              aria-hidden={!active}
+              tabIndex={active ? 0 : -1}
+            >
+              {s.image ? (
+                <img
+                  src={imageUrl(s.image)}
+                  alt=""
+                  className={`absolute inset-0 h-full w-full object-cover ${active ? 'hero-zoom' : ''}`}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                />
+              ) : (
+                <>
+                  <span className="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-white/10" aria-hidden="true" />
+                  <span className="absolute -bottom-32 right-40 h-96 w-96 rounded-full bg-white/5" aria-hidden="true" />
+                </>
+              )}
+              <div className="absolute inset-0 sm:hidden" style={{ background: bannerShade(s.bgColor, 'bottom') }} />
+              <div className="absolute inset-0 hidden sm:block" style={{ background: bannerShade(s.bgColor, 'side') }} />
+
+              <div className={`relative flex h-full max-w-xl flex-col justify-end px-6 pb-14 sm:justify-center sm:px-14 sm:pb-0 ${active ? 'hero-rise' : 'opacity-0'}`}>
+                {s.tag ? (
+                  <span className="w-fit rounded-full bg-accent-500 px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink shadow">{s.tag}</span>
+                ) : (
+                  <span />
+                )}
+                <p className="mt-4 text-3xl font-extrabold leading-[1.1] tracking-tight drop-shadow-sm sm:text-5xl">{s.title}</p>
+                {s.text ? <p className="mt-3 max-w-md text-sm text-white/85 sm:text-lg">{s.text}</p> : <span />}
+                {s.buttonLabel ? (
+                  <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink shadow-lg transition-colors group-hover:bg-accent-500">
+                    {s.buttonLabel}
+                    <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                  </span>
+                ) : (
+                  <span />
+                )}
+              </div>
+            </BannerLink>
+          );
+        })}
       </div>
       {count > 1 && (
         <>
-          <button type="button" onClick={() => go(-1)} className="absolute left-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-lg shadow hover:bg-white sm:flex" aria-label="Previous slide">
+          <button type="button" onClick={() => go(-1)} className="absolute left-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-xl text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/30 sm:flex" aria-label="Previous slide">
             ‹
           </button>
-          <button type="button" onClick={() => go(1)} className="absolute right-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-lg shadow hover:bg-white sm:flex" aria-label="Next slide">
+          <button type="button" onClick={() => go(1)} className="absolute right-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-xl text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/30 sm:flex" aria-label="Next slide">
             ›
           </button>
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+          <div className="absolute bottom-5 left-6 flex items-center gap-2 sm:left-14">
             {slides.map((s, i) => (
               <button
                 key={s._id}
                 type="button"
                 onClick={() => setIndex(i)}
-                className={`h-2 rounded-full transition-all ${i === current ? 'w-6 bg-white' : 'w-2 bg-white/60'}`}
+                className={`relative h-1.5 overflow-hidden rounded-full transition-all duration-300 ${i === current ? 'w-10 bg-white/30' : 'w-4 bg-white/50 hover:bg-white/80'}`}
                 aria-label={`Show slide ${i + 1}`}
                 aria-current={i === current}
-              />
+              >
+                {i === current && <span key={current} className="hero-progress absolute inset-0 rounded-full bg-white" onAnimationEnd={next} />}
+              </button>
             ))}
           </div>
+          <p className="absolute bottom-4 right-6 hidden text-xs font-semibold tracking-widest text-white/70 sm:block" aria-hidden="true">
+            {String(current + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+          </p>
         </>
       )}
     </section>
@@ -136,7 +170,7 @@ const Home = () => {
   return (
     <>
       {!loaded ? (
-        <div className="h-48 animate-pulse rounded-lg bg-gray-200 sm:h-64" aria-hidden="true" />
+        <div className="h-[22rem] animate-pulse rounded-2xl bg-gray-200 sm:h-[24rem] lg:h-[28rem]" aria-hidden="true" />
       ) : (
         banners.length > 0 && <Carousel slides={banners} />
       )}
@@ -158,9 +192,11 @@ const Home = () => {
               <Link
                 key={c.name}
                 to={`/products?category=${encodeURIComponent(c.name)}`}
-                className="card flex flex-col items-center gap-2 p-3 text-center text-sm font-medium hover:border-brand-500 hover:text-brand-700"
+                className="group flex flex-col items-center gap-2 text-center text-sm font-medium hover:text-brand-700"
               >
-                <img src={imageUrl(c.image) || '/favicon.svg'} alt="" className="h-14 w-14 object-contain" loading="lazy" />
+                <span className="block aspect-square w-full max-w-[6.5rem] overflow-hidden rounded-full bg-white ring-1 ring-gray-200 transition group-hover:ring-2 group-hover:ring-brand-500">
+                  <img src={imageUrl(c.image) || '/favicon.svg'} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+                </span>
                 <span className="line-clamp-2">{c.name}</span>
               </Link>
             ))}

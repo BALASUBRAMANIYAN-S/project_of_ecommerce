@@ -59,3 +59,28 @@
 @media (prefers-reduced-motion: reduce) {
   .skeleton { animation: none; }
 }
+
+/* home page hero: text rises in, photo slowly settles, dot fills while the slide shows */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-rise > * { animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-rise > :nth-child(2) { animation-delay: 0.08s; }
+.hero-rise > :nth-child(3) { animation-delay: 0.16s; }
+.hero-rise > :nth-child(4) { animation-delay: 0.24s; }
+@keyframes hero-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+.hero-zoom { animation: hero-zoom 7s ease-out both; }
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero-progress { transform-origin: left; animation: hero-progress 6s linear both; }
+.hero-paused .hero-progress { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise > *, .hero-zoom { animation: none; }
+  .hero-progress { animation: none; transform: scaleX(1); }
+}

@@ -65,3 +65,14 @@ export const cardPrice = (product) => {
   const min = Math.min(...prices);
   return { price: min, from: Math.max(...prices) > min };
 };
+
+// Colour wash laid over a banner photo so the text stays readable: solid banner colour on
+// the left (or bottom on phones) fading to clear, so the photo shows on the other side.
+const withAlpha = (hex, alpha) => {
+  const h = /^#[0-9a-f]{6}$/i.test(hex || '') ? hex : '#0b5a40';
+  return h + Math.round(alpha * 255).toString(16).padStart(2, '0');
+};
+export const bannerShade = (hex, direction = 'side') =>
+  direction === 'side'
+    ? `linear-gradient(90deg, ${withAlpha(hex, 0.96)} 0%, ${withAlpha(hex, 0.82)} 38%, ${withAlpha(hex, 0.2)} 72%, ${withAlpha(hex, 0)} 100%)`
+    : `linear-gradient(0deg, ${withAlpha(hex, 0.97)} 0%, ${withAlpha(hex, 0.75)} 55%, ${withAlpha(hex, 0.35)} 100%)`;
